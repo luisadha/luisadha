@@ -100,6 +100,73 @@
       opacity: 0.9;
     }
 
+    /* PRO */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .buy {
+      background: linear-gradient(90deg, #4f46e5, #a855f7);
+    }
+
+    .buy:hover {
+      background: linear-gradient(90deg, #6366f1, #c084fc);
+    }
+
+    .section-title {
+      margin: 20px 0 0;
+      font-size: 1.8rem;
+      text-align: center;
+    }
+
+    .plans {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .plans .card {
+      flex: 1 1 240px;
+      width: auto;
+      box-sizing: border-box;
+    }
+
+    .card.pro {
+      border: 2px solid #6366f1;
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: bold;
+      margin: 0 0 0.5rem;
+    }
+
+    .card ul, .card ol {
+      margin: 0;
+      padding-left: 1.2rem;
+      line-height: 1.8;
+    }
+
+    .card {
+      box-sizing: border-box;
+    }
+
+    code {
+      background: #0b0e14;
+      padding: 2px 6px;
+      border-radius: 6px;
+      overflow-wrap: anywhere;
+    }
+
+    .card a:not(.get-started) {
+      color: #a5b4fc;
+    }
+
     /* FOOTER */
     .footer {
       text-align: center;
@@ -129,6 +196,79 @@
       .video {
         width: 100%;
       }
+
+      .actions {
+        justify-content: center;
+      }
+    }
+
+    /* AURORA BACKGROUND */
+    body {
+      min-height: 100vh;
+      position: relative;
+      isolation: isolate;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(60% 45% at 10% 5%, rgba(79,70,229,0.55), transparent 70%),
+        radial-gradient(55% 40% at 95% 20%, rgba(168,85,247,0.40), transparent 70%),
+        radial-gradient(70% 45% at 30% 70%, rgba(20,184,166,0.28), transparent 70%),
+        radial-gradient(60% 45% at 90% 95%, rgba(59,130,246,0.35), transparent 70%),
+        #0b0e14;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .card {
+      background: rgba(30,30,47,0.72);
+      border: 1px solid rgba(255,255,255,0.10);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+
+    .card.pro {
+      border: 2px solid #8b5cf6;
+      box-shadow: 0 0 32px rgba(139,92,246,0.35);
+    }
+
+    .text h2, .section-title {
+      background: linear-gradient(90deg, #a5b4fc, #c084fc, #5eead4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* JARAK LEBIH RAPAT */
+    .hero { padding: 56px 80px 24px; }
+    .container { padding-top: 16px; padding-bottom: 16px; gap: 14px; }
+    .section-title { margin-top: 16px; }
+    #pro > .tagline { margin: 0; text-align: center; }
+    .card { padding: 1.25rem; }
+    .plans { gap: 14px; }
+    .plans .card { display: flex; flex-direction: column; }
+    .plans .get-started { margin-top: auto; align-self: stretch; text-align: center; }
+    .plans ul { margin-bottom: 1rem; }
+    .footer { margin-top: 12px; padding: 18px 20px; }
+    .text .get-started { margin-top: 0.5rem; }
+
+    @media (max-width: 768px) {
+      .hero { padding: 32px 20px 8px; gap: 20px; }
+      .container { padding-left: 20px; padding-right: 20px; }
     }
   </style>
 </head>
@@ -145,9 +285,12 @@
         Launch apps from the widget
            </p>
 
-      <button class="get-started" onclick="getStarted()">
-        Read Docs ➲
-      </button>
+      <div class="actions">
+        <button class="get-started" onclick="getStarted()">
+          Read Docs ➲
+        </button>
+        <a class="get-started buy" href="#pro">✨ HD Icons — $5</a>
+      </div>
     </div>
 
     <video class="video" autoplay loop muted playsinline>
@@ -177,6 +320,64 @@
 
   </section>
 
+  <!-- PRO -->
+  <section class="container" id="pro">
+
+    <h2 class="section-title">Drawercli Launcher Pro</h2>
+    <p class="tagline">HD icons right inside Termux. No SSH, no Linux, no X11.</p>
+
+    <div class="plans">
+      <div class="card">
+        <h2>Free</h2>
+        <p class="price">$0</p>
+        <ul>
+          <li>App launcher</li>
+          <li>Colour-block icons</li>
+          <li>Open source</li>
+        </ul>
+        <a class="get-started" href="https://github.com/luisadha/drawercli-aurora-rs/releases/latest" style="color:#fff">Download</a>
+      </div>
+
+      <div class="card pro">
+        <h2>Pro</h2>
+        <p class="price">$5</p>
+        <ul>
+          <li>Everything in Free</li>
+          <li>Native HD icons</li>
+          <li>One-time purchase</li>
+          <li>2 devices per license</li>
+        </ul>
+        <a class="get-started buy" href="https://buy.polar.sh/polar_cl_0LgsLeSpu6YJ6cM4ZmWCYGy67aKxTRbp9T2cZ1OXHBb">Buy Pro</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>How to activate</h2>
+      <ol>
+        <li>Install the free version</li>
+        <li>Buy a license and copy your key</li>
+        <li>Run <code>drawercli-aurora-rs --unlock</code></li>
+        <li>Paste the key. Done!</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>Before you buy</h2>
+      <ul>
+        <li>Pro needs Android ARM64</li>
+        <li>Your terminal must support kitty or sixel graphics (tested on Trmx Launcher)</li>
+        <li>Go online at least once every 30 days</li>
+        <li>Switching phones? Run <code>drawercli-aurora-rs --lock</code> on the old one first</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Need help?</h2>
+      <p><a href="https://github.com/luisadha/drawercli-aurora-rs/issues">Open an issue on GitHub</a>. Never post your license key there.</p>
+    </div>
+
+  </section>
+
   <!-- FOOTER -->
   <footer class="footer">
     <p>© <span id="year"></span> drawercli.eu.cc All rights reserved.</p>
@@ -186,6 +387,9 @@
     function getStarted() {
       window.location.href = "https://luisadha.github.io/drawercli-aurora";
     }
+
+    const video = document.querySelector(".video");
+    video.querySelector("source:last-of-type").addEventListener("error", () => video.hidden = true);
 
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
