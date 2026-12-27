@@ -321,6 +321,7 @@
       text-align: center;
       opacity: 0.85;
     }
+  .slide .video{width:auto;max-width:100%;margin:0 auto;background:none}
   </style>
 </head>
 
@@ -351,13 +352,13 @@
       </div>
 
       <div class="slide" data-title="Launcher" hidden>
-        <video class="video" loop muted playsinline controls preload="metadata">
+        <video class="video" loop muted playsinline preload="metadata">
           <source src="launcher.mp4" type="video/mp4" />
         </video>
       </div>
 
       <div class="slide" data-title="Demo" hidden>
-        <video class="video" loop muted playsinline controls preload="metadata">
+        <video class="video" loop muted playsinline preload="metadata">
           <source src="demo.webm" type="video/webm" />
           <source src="demo.mp4" type="video/mp4" />
         </video>
@@ -483,7 +484,7 @@
         if (active && !players.has(box)) {
           if (window.AsciinemaPlayer) {
             players.set(box, AsciinemaPlayer.create(box.dataset.cast, box, {
-              autoPlay: true, loop: true, idleTimeLimit: 2, fit: "width"
+              autoPlay: true, loop: true, idleTimeLimit: 2, fit: "width", controls: false
             }));
           } else {
             box.textContent = "Player could not load. Check your connection.";
