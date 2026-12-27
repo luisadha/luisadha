@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Drawercli Aurora</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/asciinema-player@3.19.0/dist/bundle/asciinema-player.css" />
 
   <style>
     body {
@@ -270,6 +271,56 @@
       .hero { padding: 32px 20px 8px; gap: 20px; }
       .container { padding-left: 20px; padding-right: 20px; }
     }
+
+    /* CAROUSEL VIDEO */
+    .carousel {
+      width: 600px;
+      max-width: 100%;
+    }
+
+    .slide[hidden] { display: none; }
+
+    .slide .video {
+      display: block;
+      width: 100%;
+      max-height: 70vh;
+      background: #000;
+      object-fit: contain;
+    }
+
+    .cast {
+      border-radius: 12px;
+      overflow: hidden;
+      text-align: left;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .nav button {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(30,30,47,0.8);
+      color: #fff;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .nav button:hover { background: #4f46e5; }
+
+    .nav span {
+      min-width: 160px;
+      text-align: center;
+      opacity: 0.85;
+    }
   </style>
 </head>
 
@@ -293,10 +344,31 @@
       </div>
     </div>
 
-    <video class="video" autoplay loop muted playsinline>
-      <source src="demo.webm" type="video/webm" />
-      <source src="demo.mp4" type="video/mp4" />
-    </video>
+    <!-- VIDEO: tambah video baru cukup dengan menambah satu .slide -->
+    <div class="carousel">
+      <div class="slide" data-title="Install">
+        <div class="cast" data-cast="installer.cast"></div>
+      </div>
+
+      <div class="slide" data-title="Launcher" hidden>
+        <video class="video" loop muted playsinline controls preload="metadata">
+          <source src="launcher.mp4" type="video/mp4" />
+        </video>
+      </div>
+
+      <div class="slide" data-title="Demo" hidden>
+        <video class="video" loop muted playsinline controls preload="metadata">
+          <source src="demo.webm" type="video/webm" />
+          <source src="demo.mp4" type="video/mp4" />
+        </video>
+      </div>
+
+      <div class="nav">
+        <button type="button" data-step="-1" aria-label="Previous video">‹</button>
+        <span aria-live="polite"></span>
+        <button type="button" data-step="1" aria-label="Next video">›</button>
+      </div>
+    </div>
 
   </section>
 
@@ -383,13 +455,61 @@
     <p>© <span id="year"></span> drawercli.eu.cc All rights reserved.</p>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/asciinema-player@3.19.0/dist/bundle/asciinema-player.min.js"></script>
   <script>
     function getStarted() {
       window.location.href = "https://luisadha.github.io/drawercli-aurora";
     }
 
-    const video = document.querySelector(".video");
-    video.querySelector("source:last-of-type").addEventListener("error", () => video.hidden = true);
+    const slides = [...document.querySelectorAll(".slide")];
+    const label = document.querySelector(".nav span");
+    const players = new Map();
+    let current = 0;
+
+    function show(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const active = i === current;
+        slide.hidden = !active;
+
+        const video = slide.querySelector("video");
+        if (video) {
+          if (active) video.play().catch(() => {});
+          else video.pause();
+        }
+
+        const box = slide.querySelector(".cast");
+        if (!box) return;
+        if (active && !players.has(box)) {
+          if (window.AsciinemaPlayer) {
+            players.set(box, AsciinemaPlayer.create(box.dataset.cast, box, {
+              autoPlay: true, loop: true, idleTimeLimit: 2, fit: "width"
+            }));
+          } else {
+            box.textContent = "Player could not load. Check your connection.";
+          }
+        } else if (players.has(box)) {
+          if (active) players.get(box).play();
+          else players.get(box).pause();
+        }
+      });
+      label.textContent = `${slides[current].dataset.title} (${current + 1}/${slides.length})`;
+    }
+
+    document.querySelectorAll(".nav button").forEach(button =>
+      button.addEventListener("click", () => show(current + Number(button.dataset.step))));
+
+    // video yang filenya tidak ada dibuang dari daftar
+    slides.slice().forEach(slide => {
+      const source = slide.querySelector("source:last-of-type");
+      if (source) source.addEventListener("error", () => {
+        slides.splice(slides.indexOf(slide), 1);
+        slide.remove();
+        show(Math.min(current, slides.length - 1));
+      });
+    });
+
+    show(0);
 
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
