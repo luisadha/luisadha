@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Drawercli Aurora</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/asciinema-player@3.19.0/dist/bundle/asciinema-player.css" />
 
   <style>
     body {
@@ -347,11 +346,7 @@
 
     <!-- VIDEO: tambah video baru cukup dengan menambah satu .slide -->
     <div class="carousel">
-      <div class="slide" data-title="Install">
-        <div class="cast" data-cast="installer.cast"></div>
-      </div>
-
-      <div class="slide" data-title="Launcher" hidden>
+      <div class="slide" data-title="Launcher">
         <video class="video" loop muted playsinline preload="metadata">
           <source src="launcher.mp4" type="video/mp4" />
         </video>
@@ -359,7 +354,6 @@
 
       <div class="slide" data-title="Demo" hidden>
         <video class="video" loop muted playsinline preload="metadata">
-          <source src="demo.webm" type="video/webm" />
           <source src="demo.mp4" type="video/mp4" />
         </video>
       </div>
@@ -456,7 +450,6 @@
     <p>© <span id="year"></span> drawercli.eu.cc All rights reserved.</p>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/asciinema-player@3.19.0/dist/bundle/asciinema-player.min.js"></script>
   <script>
     function getStarted() {
       window.location.href = "https://luisadha.github.io/drawercli-aurora";
@@ -468,6 +461,10 @@
     let current = 0;
 
     function show(index) {
+      if (!slides.length) {
+        document.querySelector(".carousel").hidden = true;
+        return;
+      }
       current = (index + slides.length) % slides.length;
       slides.forEach((slide, i) => {
         const active = i === current;
