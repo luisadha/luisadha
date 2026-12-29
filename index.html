@@ -321,6 +321,12 @@
       opacity: 0.85;
     }
   .slide .video{width:auto;max-width:100%;margin:0 auto;background:none}
+  
+    /* layar menengah: hero ditumpuk dan dipusatkan */
+    @media (max-width: 1200px) {
+      .hero { flex-direction: column; justify-content: center; text-align: center; }
+      .actions { justify-content: center; }
+    }
   </style>
 </head>
 
@@ -447,7 +453,7 @@
 
   <!-- FOOTER -->
   <footer class="footer">
-    <p>© <span id="year"></span> drawercli.eu.cc All rights reserved.</p>
+    <p>© <span id="year"></span> drawercli.com All rights reserved.</p>
   </footer>
 
   <script>
