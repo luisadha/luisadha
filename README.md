@@ -22,7 +22,7 @@
 	  <a href="https://github.com/luisadha/drawercli-aurora" target="_blank">Source code</a>
   </div>
 </div>
-
+</br>
 <a href="https://www.star-history.com/?repos=luisadha%2Fdrawercli-aurora&type=date&legend=top-left">
  <picture>
    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=luisadha/drawercli-aurora&type=date&theme=dark&legend=top-left" />
