@@ -15,7 +15,7 @@
   <!-- Teks overlay di tengah gambar -->
   <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
               color: white; font-size: 2rem; font-weight: bold; text-shadow: 2px 2px 5px rgba(0,0,0,0.6);">
-      <a href="https://drawercli.eu.cc" target="_blank">Website</a>
+      <a href="https://drawercli.com" target="_blank">Website</a>
 	    <span style="color: #888;">•</span>
 	  <a href="https://luisadha.github.io/drawercli-aurora" target="_blank">Overview</a>
 	    <span style="color: #888;">•</span>
@@ -30,3 +30,9 @@
    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=luisadha/drawercli-aurora&type=date&legend=top-left" />
  </picture>
 </a>
+
+## 💰 Support my work by Donating
+ 
+[![BuyMeACoffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/luisadha) 
+[![PayPal](https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/paypalme/luisadha01)
+[![Support me on Trakteer](https://img.shields.io/badge/Support%20Me-Trakteer-red?style=flat&logo=coffee)](https://trakteer.id/luisadha)
